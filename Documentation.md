@@ -26,7 +26,7 @@ To attach an attribute to your assembly, either in a C# file in that project:
 ```
 
 or in the .csproj file:
-```
+```XML
 <ItemGroup>
     <AssemblyAttribute Include="Sg4Mvc.GenerateSg4Mvc" />
 </ItemGroup>
@@ -91,11 +91,11 @@ Many MVC APIs follow a pattern where you need to pass three pieces of informatio
 
 All of this is typically done by passing literal strings for #1 and #2, and an anonymous object for #3, e.g.
 
-```c#
+```HTML+Razor
 @Html.ActionLink("Dinner Details", "Details", "Dinners", new { id = Model.DinnerID }, null)
 ```
 or, if using tag helpers
-```html
+```HTML+Razor
 <a asp-action="Details" asp-controller="Dinners" asp-route-id="@Model.DinnerID">Dinner Details</a>
 ```
 
@@ -103,11 +103,11 @@ Here, "Details" and "Dinners" are clear literal strings that we'd like to get ri
 
 With SG4MVC, you would instead write:
 
-```c#
+```HTML+Razor
 @Html.ActionLink("Dinner Details", MVC.Dinners.Details(Model.DinnerID))
 ```
 or, if using tag helpers
-```html
+```HTML+Razor
 <a mvc-action="MVC.Dinners.Details(Model.DinnerID)">Dinner Details</a>
 ```
 
@@ -119,21 +119,21 @@ One other great benefit of this approach is that you get full intellisense while
 
 In some situation, you may need to add extra values to the route that don't exist in the action method. You can do it as follows:
 
-```c#
+```HTML+Razor
 @Html.ActionLink("Dinner Details", MVC.Dinners.Details(Model.DinnerID)
     .AddRouteValue("foo", 17))
 ```
 
 You can add multiple values this way using a fluent approach, e.g.
 
-```c#
-Html.ActionLink("Dinner Details", MVC.Dinners.Details(Model.DinnerID)
+```HTML+Razor
+@Html.ActionLink("Dinner Details", MVC.Dinners.Details(Model.DinnerID)
     .AddRouteValue("foo", 17)
     .AddRouteValue("bar", "abc"))
 ```
 
 Doing this with tag helpers becomes even easier:
-```html
+```HTML+Razor
 <a mvc-action="MVC.Dinners.Details(Model.DinnerID)" asp-route-foo="17" asp-route-bar="abc">Dinner Details</a>
 ```
 
@@ -145,15 +145,15 @@ RedirectToAction(MVC.Home.MyAction().AddRouteValues(Request.QueryString));
 
 Note that in some cases, you may want to omit the action method parameters from the route, possibly because they are meant to come from form data and not from the URL. For those cases, you can always use the parameter-less override that SG4MVC generates (that part is not new), e.g.
 
-```c#
-Html.ActionLink("Dinner Details", MVC.Dinners.Details()
+```HTML+Razor
+@Html.ActionLink("Dinner Details", MVC.Dinners.Details()
     .AddRouteValues(new { foo = 17, bar = "abc"}))
 ```
 
 Now suppose you want to add all the current query string values to the route values produced by SG4MVC. You can use the AddRouteValues() overload that takes a NameValueCollection. e.g.
 
-```c#
-Html.ActionLink("Dinner Details", MVC.Dinners.Details()
+```HTML+Razor
+@Html.ActionLink("Dinner Details", MVC.Dinners.Details()
     .AddRouteValues(new { foo = 17, bar = "abc"}))
 ```
 
@@ -169,7 +169,7 @@ Ok, we just covered that one above.
 
 #### 2.2.2 Url.Action
 
-```c#
+```HTML+Razor
 @Url.Action(MVC.Dinners.Details(Model.DinnerID))
 ```
 
